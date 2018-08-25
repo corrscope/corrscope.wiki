@@ -1,20 +1,20 @@
 Setup:
-- buffer = [0...] (tightly windowed old data at various pitches)
+- buffer = `[0...]` (tightly windowed old data at various pitches)
 
 Trigger:
-- Get data at point, gently window data. (TODO:
+- Get data at point, gently window data.
 - Correlate with (buffer + windowed step).
 - Find peak.
 
 After trigger:
 - Get new data around peak.
-- buffer = blend(buffer, data windowed according to pitch)
+- buffer = blend(buffer, data * window(width ∝ pitch)
 
 ## Design
 
-Contributions to history buffer are tightly windowed (to remain nearly in-phase despite pitch changes). Consequently, when performing correlation, new data is gently windowed for sliding past history buffer.
+Contributions to history buffer are tightly windowed (to remain nearly in-phase despite pitch changes). Consequently, when performing correlation, new data is gently windowed so it can slide past the history buffer.
 
-Each contribution to buffer is windowed by pitch and normalized by amplitude, not accumulated power. So long-period bass contributes disproportionately to cross-correlation.
+Each contribution to buffer is windowed by pitch and normalized by amplitude, not accumulated power. So long-period bass contributes disproportionately to cross-correlation. (Though AFAIK this does not cause issues in practice.)
 
 ## Future Improvements
 
