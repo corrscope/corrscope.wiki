@@ -16,6 +16,12 @@ Contributions to history buffer are tightly windowed (to remain nearly in-phase 
 
 Each contribution to buffer is windowed by pitch and normalized by amplitude, not accumulated power. So long-period bass contributes disproportionately to cross-correlation. (Though AFAIK this does not cause issues in practice.)
 
-## Future Improvements
+## Data Windowing
 
-Data should be left-windowed with a 1-frame half-cosine (Hann) taper, to prevent lagging (correlating with data 1+ frames old).
+Input data is multiplied by min(global window, local window).
+
+- Global window: Has a flat right (future) half, and a Hann cosine left-taper with a duration of 1 frame.
+- Local window: Centered around the current time.
+    - Width proportional to the signal's estimated period (wider for low notes)
+    - Rectangular center (`diameter*period` wide), surrounded by 2 half-cosine tapers (each `falloff*period` wide).
+    - `trigger.trigger_falloff = (diameter, falloff)`
