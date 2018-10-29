@@ -26,6 +26,8 @@ CPU MHz:             2700.170
 	- FPS = 380.2575750516541
 - `edge-post-trigger` + `LocalPostTrigger`
     - FPS = 326.25395052206613 to 331.948028419742
+- Revert "[performance] Make CorrelationTrigger assume cache is empty"
+    - FPS = 375.58309454038647
 
 benchmark results are statistically bullshit. the same code runs 300..375fps on a 60-second segment.
 I think we should only keep the peak scores.
