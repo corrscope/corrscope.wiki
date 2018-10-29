@@ -1,5 +1,5 @@
 * OS: linux kubuntu
-* lscpu: Intel(R) Co1. re(TM) i5-6200U CPU @ 2.30GHz
+* lscpu: Intel(R) Core(TM) i5-6200U CPU @ 2.30GHz
 * CPU max MHz:         2800.0000
 * file: sd3-winter
 
