@@ -21,14 +21,11 @@ CPU MHz:             2700.170
     - ~~FPS = 345.4890131431575~~
     - FPS = 378.8953182312417
     - CACHE? WHO NEEDS TO WRITE TO CACHE?
-        - FPS = 351.3518958113948 (`end_time: ???`)
+        - ~~FPS = 351.3518958113948 (`end_time: ???`)~~
 - `edge-post-trigger`
 	- FPS = 380.2575750516541
 - `edge-post-trigger` + `LocalPostTrigger`
     - FPS = 326.25395052206613 to 331.948028419742
-
-- CT assumes cache empty
-    - FPS = 338.1079124034892
 
 benchmark results are statistically bullshit. the same code runs 300..375fps on a 60-second segment.
 I think we should only keep the peak scores.
