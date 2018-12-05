@@ -14,7 +14,7 @@
 
 `self._windowed_step (const) = self._calc_step()`
 - Added to self._buffer, nonzero if edge triggering is nonzero. *Not a data window.*
-    - Left half `y={-0.? to -1}`. Right half `y={+1 to 0.?}`.
+    - Left half is `-0.? to -edge_strength`, right half is `+edge_strength to +0.?`.
     - ASCII art: `--._|‾'--`
 
 ## Per Frame
