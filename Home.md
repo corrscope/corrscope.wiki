@@ -1,1 +1,1 @@
-Welcome to the ovgenpy wiki!
+Welcome to the corrscope wiki!
